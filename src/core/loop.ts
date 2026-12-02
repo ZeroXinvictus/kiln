@@ -110,15 +110,17 @@ async function execOne(env: LoopEnv, call: ToolUseBlock): Promise<ToolResultBloc
   };
   try {
     const out = await tool.run(call.input, ctx);
+    const elapsed = Date.now() - started;
     env.sink.tool({
       call,
       label: tool.label,
       kind: access.kind,
       detail,
       summary: out.summary,
+      meta: out.meta,
       body: asked && access.kind === 'edit' ? undefined : out.body,
       isError: out.isError,
-      ms: Date.now() - started,
+      ms: elapsed,
     });
     return result(clipMiddle(out.text, 60_000), out.isError === true);
   } catch (e) {

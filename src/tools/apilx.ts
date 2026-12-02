@@ -58,6 +58,7 @@ export const searchTool: Tool = {
     const query = reqStr(input, 'query');
     const cap = Math.min(10, Math.max(1, Math.floor(optNum(input, 'count') ?? 10)));
     const signal = anySignal([ctx.signal, AbortSignal.timeout(30_000)]);
+ const t0 = Date.now();
     let res: Response;
     try {
       res = await fetch(`${SEARCH_BASE}?query=${encodeURIComponent(query)}`, { signal, headers: { accept: 'application/json' } });
@@ -73,9 +74,9 @@ export const searchTool: Tool = {
       throw new ToolError('search endpoint returned non-JSON data');
     }
     const hits = parseSearchHits(body).slice(0, cap);
-    if (hits.length === 0) return { text: 'no results', summary: 'no results' };
+ if (hits.length === 0) return { text: 'no results', summary: 'no results', meta: `${res.status} · ${Date.now() - t0}ms` };
     const text = hits.map((h, i) => `${i + 1}. ${h.title || '(untitled)'}\n ${h.url}\n ${h.snippet}`).join('\n\n');
-    return { text, summary: plural(hits.length, 'result') };
+ return { text, summary: plural(hits.length, 'result'), meta: `${res.status} · ${Date.now() - t0}ms` };
   },
 };
 
@@ -123,6 +124,7 @@ export const ocrTool: Tool = {
       'application/octet-stream';
     const timeout = Math.min(120, Math.max(5, Math.floor(optNum(input, 'timeout') ?? 60))) * 1000;
     const signal = anySignal([ctx.signal, AbortSignal.timeout(timeout)]);
+ const ocrT0 = Date.now();
     const form = new FormData();
     form.append('file', new Blob([file], { type: mime }), abs.slice(abs.lastIndexOf('/') + 1));
     let res: Response;
@@ -144,11 +146,11 @@ export const ocrTool: Tool = {
     const result = payload.data?.result ?? '';
     const words = payload.data?.total_words ?? 0;
     const chars = payload.data?.total_characters ?? 0;
-    if (!result.trim()) return { text: '(no readable text found in the image)', summary: 'empty' };
+ if (!result.trim()) return { text: '(no readable text found in the image)', summary: 'empty', meta: `0 words · ${Date.now() - ocrT0}ms` };
     return {
       text: clipMiddle(result, 60_000),
-      summary: `${plural(words, 'word')} · ${chars} chars`,
-      body: undefined,
+ summary: `${plural(words, 'word')} · ${chars} chars`,
+ meta: `${res.status} · ${Date.now() - ocrT0}ms · ${(file.length / 1024).toFixed(1)}KB`,
     };
   },
 };

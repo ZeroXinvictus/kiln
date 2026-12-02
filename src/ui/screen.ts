@@ -103,6 +103,11 @@ export class Screen {
     }
   }
 
+  clear(): void {
+    if (!this.tty) return;
+    this.raw('\x1b[2J\x1b[H\x1b[3J');
+  }
+
   line(s = ''): void {
     this.write(s + '\n');
   }

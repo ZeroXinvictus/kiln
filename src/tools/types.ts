@@ -16,6 +16,7 @@ export interface ToolOutput {
   isError?: boolean;
   summary?: string;
   body?: string[];
+  meta?: string;
 }
 
 export interface SubRequest {

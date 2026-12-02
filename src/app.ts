@@ -303,6 +303,7 @@ export class App {
   }
 
   async repl(firstPrompt?: string): Promise<void> {
+    screen.clear();
     this.ui.lines(
       banner({
         version: __VERSION__,

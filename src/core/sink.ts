@@ -7,6 +7,7 @@ export interface ToolEvent {
   kind: AccessKind;
   detail: string;
   summary?: string;
+  meta?: string;
   body?: string[];
   isError?: boolean;
   ms: number;

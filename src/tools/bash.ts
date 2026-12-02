@@ -41,12 +41,14 @@ export const bashTool: Tool = {
       };
     }
     const timeout = Math.min(600, Math.max(1, optNum(input, 'timeout') ?? 120)) * 1000;
+ const t0 = Date.now();
     const res = await runShell(command, {
       cwd: ctx.state.cwd,
       timeoutMs: timeout,
       signal: ctx.signal,
       onLine: (line) => ctx.progress(line),
     });
+ const ms = Date.now() - t0;
     if (res.cwd && res.cwd !== ctx.state.cwd && fs.existsSync(res.cwd)) ctx.state.cwd = res.cwd;
     const lines = res.output === '' ? 0 : res.output.split('\n').length;
     let footer: string;
@@ -59,6 +61,7 @@ export const bashTool: Tool = {
       text,
       isError: failed,
       summary: res.aborted ? 'interrupted' : res.timedOut ? 'timed out' : `exit ${res.code}${lines ? ` · ${plural(lines, 'line')}` : ''}`,
+ meta: `${res.aborted ? 'interrupted' : res.timedOut ? 'timed out' : (ms >= 1000 ? (ms / 1000).toFixed(1) + 's' : ms + 'ms')}`,
       body: res.output ? tailLines(res.output, failed ? 12 : 6) : undefined,
     };
   },

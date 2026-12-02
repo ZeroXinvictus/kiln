@@ -53,21 +53,23 @@ export class UI implements Sink {
     if (ev.label === 'plan' && !ev.isError) return;
     const col = tone(ev.kind);
     const width = Math.min(screen.cols - 1, 104);
-    const glyph = ev.isError ? c.rust('▸') : color(col)('▸');
+    const glyph = ev.isError ? c.rust('\u25B8') : color(col)('\u25B8');
     const label = c.bold(color(col)(ev.label.padEnd(6)));
     let right = '';
     if (ev.summary) right += ev.isError ? c.rust(ev.summary) : c.ash(ev.summary);
-    if (ev.ms >= 1500) right += c.faint(` ${fmtDuration(ev.ms)}`);
+    const dur = ev.ms >= 1000 ? ' ' + fmtDuration(ev.ms) : ev.ms >= 100 ? ' ' + (Math.round(ev.ms / 100) / 10) + 's' : '';
+    if (dur) right += c.faint(dur);
     const head = `${GUTTER}${glyph} ${label} `;
     const room = width - visibleWidth(head) - visibleWidth(right) - 2;
     const detail = truncateAnsi(c.bone(ev.detail), Math.max(10, room));
     const gap = Math.max(2, width - visibleWidth(head) - visibleWidth(detail) - visibleWidth(right));
     screen.line(head + detail + (right ? ' '.repeat(gap) + right : ''));
+    if (ev.meta) screen.line(`${GUTTER}${c.faint('     ')} ${c.faint(ev.meta)}`);
     if (ev.body && ev.body.length) {
       const raw = ev.kind === 'exec';
       for (const line of ev.body) {
-        if (raw) screen.line(`${GUTTER}  ${c.faint('│')} ${truncateAnsi(c.ash(line.replace(/\t/g, '  ')), Math.max(20, width - 8))}`);
-        else screen.line(`${GUTTER}  ${line}`);
+        if (raw) screen.line(`${GUTTER} ${c.faint('\u2502')} ${truncateAnsi(c.ash(line.replace(/\t/g, ' ')), Math.max(20, width - 8))}`);
+        else screen.line(`${GUTTER} ${line}`);
       }
     }
   }

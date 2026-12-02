@@ -64,6 +64,7 @@ export const fetchTool: Tool = {
     if (!/^https?:\/\//i.test(url)) throw new ToolError('url must start with http:// or https://');
     const max = Math.min(120_000, Math.max(1000, optNum(input, 'max_chars') ?? 40_000));
     const signal = anySignal([ctx.signal, AbortSignal.timeout(25_000)]);
+    const t0 = Date.now();
     let res: Response;
     try {
       res = await fetch(url, { signal, redirect: 'follow', headers: { 'user-agent': UA, accept: 'text/html,application/json,text/plain,*/*' } });
@@ -75,6 +76,7 @@ export const fetchTool: Tool = {
     if (!res.ok) throw new ToolError(`HTTP ${res.status} ${res.statusText} for ${url}`);
     if (/^(image|audio|video)\//.test(type) || /octet-stream|zip|pdf/.test(type)) throw new ToolError(`unsupported content type: ${type}`);
     const raw = await res.text();
+    const ms = Date.now() - t0;
     let text: string;
     if (/json/.test(type)) {
       try {
@@ -85,6 +87,11 @@ export const fetchTool: Tool = {
     } else if (/html/.test(type) || /^\s*<(!doctype|html)/i.test(raw)) text = htmlToText(raw);
     else text = raw;
     const out = clipMiddle(text, max);
-    return { text: `${res.url}\n\n${out}`, summary: `${res.status} · ${plural(text.split('\n').length, 'line')}` };
+    const kind = /json/.test(type) ? 'json' : /html/.test(type) || /^\s*<(!doctype|html)/i.test(raw) ? 'html' : 'text';
+    return {
+      text: `${res.url}\n\n${out}`,
+      summary: `${res.status} · ${plural(text.split('\n').length, 'line')}`,
+      meta: `${res.status} ${ms >= 1000 ? (ms / 1000).toFixed(1) + 's' : ms + 'ms'} · ${kind} · ${(raw.length / 1024).toFixed(1)}KB`,
+    };
   },
 };

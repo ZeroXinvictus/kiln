@@ -1,6 +1,6 @@
 {
   "name": "kiln",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Kiln, an agentic coding terminal with its own interface, multi-provider models, MCP and sub-agents",
   "type": "module",
   "bin": {
