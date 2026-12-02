@@ -1,0 +1,7 @@
+test
+src
+*.ts
+.gitignore
+.github
+build.mjs
+tsconfig.json
