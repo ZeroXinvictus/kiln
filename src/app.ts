@@ -296,9 +296,9 @@ export class App {
   }
 
   private footerText(): string {
- const parts = [meter(this.ctxTokens(), this.window, 8), c.bone(this.resolved.model)];
- if (this.branch) parts.push(c.faint(this.branch));
- parts.push(c.faint('shift+tab cycles mode'));
+ const parts = [meter(this.ctxTokens(), this.window, 8), c.ash(this.resolved.model)];
+ if (this.branch) parts.push(c.ash(this.branch));
+ parts.push(c.faint('shift+tab mode'));
     return parts.join(c.faint('  ·  '));
   }
 

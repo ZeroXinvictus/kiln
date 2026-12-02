@@ -7,7 +7,7 @@ export interface SpinnerView {
 }
 
 const CELLS = 9;
-const COLD: RGB = [51, 65, 85];
+const COLD: RGB = [70, 62, 58];
 
 export class Spinner {
   private timer: NodeJS.Timeout | null = null;
@@ -65,7 +65,7 @@ export class Spinner {
   draw(): void {
     const cols = this.screen.cols;
     const head = ` ${this.bar()}  ${c.bone(this.label)}`;
-    const tail = c.faint(` · ${fmtDuration(this.elapsed())}${this.extra()} · esc to interrupt`);
+    const tail = c.ash(` ${fmtDuration(this.elapsed())}${this.extra()} esc to interrupt`);
     this.screen.raw('\r\x1b[2K' + truncateAnsi(head + tail, cols - 1));
   }
 }

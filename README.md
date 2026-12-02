@@ -6,28 +6,29 @@ Agen coding yang hidup di terminal. Kiln membaca kode, menjalankan perintah, men
 
 Butuh Node.js 20 atau lebih baru.
 
-Cara tercepat:
+Cara paling aman (dari source, tanpa npm registry):
 
 ```bash
-npm install -g kiln-ai
+git clone https://github.com/ZeroXinvictus/kiln.git
+cd kiln
+./install.sh
 ```
 
-Ini memasang perintah `kiln` global. Langsung pakai:
+`install.sh` membangun Kiln dan membuat perintah `kiln` global. Lalu:
 
 ```bash
 cd proyek-kamu
 kiln
 ```
 
-Instalasi dari source (kalau mau build sendiri):
+Alternatif lewat npm (langsung dari git, tanpa build tools):
 
 ```bash
-git clone https://github.com/kiln-ai/kiln.git
-cd kiln
-./install.sh
+npm install -g github:ZeroXinvictus/kiln
+kiln
 ```
 
-`install.sh` membangun Kiln lalu menautkan `kiln` ke `~/.local/bin`. Kalau folder itu belum ada di PATH, skrip mencetak baris yang harus ditambahkan.
+> Catatan: nama npm `kiln-ai` / `kilnagent` / dkk sedang dirampas pihak lain (bait package `0.0.0-stage`). Jangan `npm i -g kiln-ai-cli` atau sejenisnya. Pakai instalasi git di atas — selalu ke sumber resmi.
 
 ## Pemakaian
 

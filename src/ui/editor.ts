@@ -46,7 +46,7 @@ export class Editor {
       let hintTimer: NodeJS.Timeout | null = null;
       let exitArmed = false;
       const history = o.history ?? [];
-      const glyph = o.glyph ?? '❯';
+      const glyph = o.glyph ?? '›';
 
       const matches = (): CommandInfo[] => {
         if (!o.commands || chars[0] !== '/' || chars.includes(' ') || chars.includes('\n')) return [];

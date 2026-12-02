@@ -53,11 +53,11 @@ export class UI implements Sink {
     if (ev.label === 'plan' && !ev.isError) return;
     const col = tone(ev.kind);
     const width = Math.min(screen.cols - 1, 104);
-    const glyph = ev.isError ? c.rust('✗') : color(col)('▸');
+    const glyph = ev.isError ? c.rust('▸') : color(col)('▸');
     const label = c.bold(color(col)(ev.label.padEnd(6)));
     let right = '';
-    if (ev.summary) right += ev.isError ? c.rust(ev.summary) : c.faint(ev.summary);
-    if (ev.ms >= 1500) right += c.faint(` · ${fmtDuration(ev.ms)}`);
+    if (ev.summary) right += ev.isError ? c.rust(ev.summary) : c.ash(ev.summary);
+    if (ev.ms >= 1500) right += c.faint(` ${fmtDuration(ev.ms)}`);
     const head = `${GUTTER}${glyph} ${label} `;
     const room = width - visibleWidth(head) - visibleWidth(right) - 2;
     const detail = truncateAnsi(c.bone(ev.detail), Math.max(10, room));

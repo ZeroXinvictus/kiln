@@ -66,17 +66,16 @@ function painter(open: string, close: string): Painter {
 }
 
 export const palette = {
-  ember: [96, 165, 250] as RGB,
-  glow: [56, 189, 248] as RGB,
-  clay: [148, 163, 184] as RGB,
-  ash: [148, 163, 184] as RGB,
-  faint: [100, 116, 139] as RGB,
-  bone: [226, 232, 240] as RGB,
-  moss: [103, 232, 170] as RGB,
-  rust: [248, 113, 113] as RGB,
-  tide: [56, 189, 248] as RGB,
-  ink: [15, 23, 42] as RGB,
-  slate: [30, 41, 59] as RGB,
+  ember: [244, 99, 45] as RGB,
+  glow: [255, 196, 84] as RGB,
+  clay: [190, 128, 88] as RGB,
+  ash: [142, 136, 130] as RGB,
+  faint: [92, 86, 82] as RGB,
+  bone: [233, 225, 211] as RGB,
+  moss: [140, 196, 124] as RGB,
+  rust: [232, 86, 80] as RGB,
+  tide: [110, 170, 200] as RGB,
+  ink: [26, 22, 20] as RGB,
 };
 
 const fg = (c: RGB) => painter(fgOpen(c), '\x1b[39m');
@@ -91,7 +90,6 @@ export const c = {
   moss: fg(palette.moss),
   rust: fg(palette.rust),
   tide: fg(palette.tide),
-  slate: fg(palette.slate),
   bold: painter(level ? '\x1b[1m' : '', '\x1b[22m'),
   italic: painter(level ? '\x1b[3m' : '', '\x1b[23m'),
   underline: painter(level ? '\x1b[4m' : '', '\x1b[24m'),
